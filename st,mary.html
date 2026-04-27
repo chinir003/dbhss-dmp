@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. Mary's School – Dimapur, Nagaland</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --maroon:#7b1c2e;--maroon-dark:#4e0f1c;--maroon-light:#a83248;
+  --gold:#c8993a;--gold-light:#e8c97a;--gold-pale:#f5ead0;
+  --cream:#fdf8f0;--white:#ffffff;--dark:#1a0a0e;--gray:#6b6570;
+  --blue:#1a3a5c;
+  --font-head:'Cinzel',Georgia,serif;
+  --font-serif:'EB Garamond',Georgia,serif;
+  --font-sans:'Lato',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-serif);color:var(--dark);background:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:background 0.4s,box-shadow 0.4s}
+nav.scrolled{background:rgba(75,10,28,0.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+nav.top{background:rgba(0,0,0,0.25);backdrop-filter:blur(4px)}
+.nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:68px}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-crest{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(200,153,58,0.12)}
+.nav-crest .cross{font-size:20px;color:var(--gold);line-height:1}
+.nav-logo-text{display:flex;flex-direction:column}
+.nav-logo-text .name{font-family:var(--font-head);font-size:1rem;color:var(--white);letter-spacing:0.08em;line-height:1.1}
+.nav-logo-text .tagline{font-size:0.62rem;color:rgba(200,153,58,0.85);letter-spacing:0.18em;text-transform:uppercase;font-family:var(--font-sans);font-weight:300}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.82);text-decoration:none;font-family:var(--font-sans);font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:300;padding:0.5rem 0.9rem;transition:color 0.2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0.9rem;right:0.9rem;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 0.2s;transform-origin:left}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-apply{background:var(--gold);color:var(--maroon-dark);padding:0.5rem 1.3rem;font-family:var(--font-head);font-size:0.72rem;letter-spacing:0.12em;text-decoration:none;border-radius:1px;transition:background 0.2s;font-weight:600}
+.nav-apply:hover{background:var(--gold-light)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{width:22px;height:1.5px;background:var(--white);display:block;transition:all 0.3s}
+.mob-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--maroon-dark);z-index:199;flex-direction:column}
+.mob-menu.open{display:flex}
+.mob-menu a{color:rgba(255,255,255,0.8);text-decoration:none;padding:1rem 2rem;font-family:var(--font-sans);font-size:0.9rem;font-weight:300;border-bottom:1px solid rgba(255,255,255,0.07);transition:color 0.2s}
+.mob-menu a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--maroon-dark)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(160deg,#4e0f1c 0%,#7b1c2e 40%,#1a3a5c 100%)}
+.hero-cross-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(0deg,transparent,transparent 80px,var(--gold) 80px,var(--gold) 81px),repeating-linear-gradient(90deg,transparent,transparent 80px,var(--gold) 80px,var(--gold) 81px)}
+.hero-glow{position:absolute;top:-20%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(200,153,58,0.12) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;max-width:1140px;margin:0 auto;padding:0 2rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding-top:68px}
+.hero-left{padding:3rem 0}
+.hero-badge{display:inline-flex;align-items:center;gap:0.6rem;border:1px solid rgba(200,153,58,0.4);padding:0.4rem 1rem;margin-bottom:1.5rem;border-radius:1px}
+.hero-badge span{font-family:var(--font-sans);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);font-weight:300}
+.hero-badge .dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.2rem,4vw,3.8rem);color:var(--white);line-height:1.1;letter-spacing:0.04em;margin-bottom:0.5rem}
+.hero h1 .school-full{display:block;font-size:clamp(1rem,1.6vw,1.4rem);letter-spacing:0.25em;color:var(--gold);margin-bottom:0.5rem;font-weight:400}
+.hero-divider{width:60px;height:2px;background:var(--gold);margin:1.2rem 0}
+.hero p{font-family:var(--font-serif);font-size:1.05rem;color:rgba(255,255,255,0.72);line-height:1.85;font-style:italic;margin-bottom:2rem;max-width:420px}
+.hero-motto{font-family:var(--font-head);font-size:0.8rem;letter-spacing:0.2em;color:var(--gold-light);text-transform:uppercase;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--maroon-dark);padding:0.85rem 2rem;text-decoration:none;font-family:var(--font-head);font-size:0.8rem;letter-spacing:0.12em;font-weight:700;border-radius:1px;transition:all 0.2s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(255,255,255,0.35);color:var(--white);padding:0.85rem 2rem;text-decoration:none;font-family:var(--font-head);font-size:0.8rem;letter-spacing:0.12em;border-radius:1px;transition:all 0.2s;display:inline-block}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-right{display:flex;flex-direction:column;gap:1rem}
+.hero-emblem{background:rgba(255,255,255,0.04);border:1px solid rgba(200,153,58,0.2);padding:2.5rem;border-radius:2px;text-align:center;margin-bottom:0.5rem}
+.big-cross{font-size:4rem;color:var(--gold);line-height:1;margin-bottom:0.5rem;display:block}
+.emblem-name{font-family:var(--font-head);font-size:1.4rem;color:var(--white);letter-spacing:0.12em;margin-bottom:0.3rem}
+.emblem-loc{font-family:var(--font-sans);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(200,153,58,0.7);font-weight:300}
+.hero-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem}
+.hstat{background:rgba(255,255,255,0.05);border:1px solid rgba(200,153,58,0.15);padding:1rem;text-align:center;border-radius:1px}
+.hstat-num{font-family:var(--font-head);font-size:1.8rem;color:var(--gold);display:block;line-height:1}
+.hstat-lbl{font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:300;margin-top:0.3rem;display:block}
+
+/* ── GOLD BAR ── */
+.gold-bar{height:5px;background:linear-gradient(90deg,var(--maroon-dark),var(--gold),var(--gold-light),var(--gold),var(--maroon-dark))}
+
+/* ── SECTIONS ── */
+section{padding:5.5rem 2rem}
+.container{max-width:1140px;margin:0 auto}
+.sec-label{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:0.7rem}
+.sec-title{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.7rem);color:var(--maroon-dark);line-height:1.15;letter-spacing:0.03em;margin-bottom:1rem}
+.sec-sub{font-family:var(--font-serif);font-size:1.05rem;color:var(--gray);line-height:1.9;max-width:600px}
+.sec-divider{width:50px;height:2px;background:var(--gold);margin:1rem 0 1.5rem}
+
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-img-box{background:linear-gradient(145deg,var(--maroon-dark),var(--maroon));height:460px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;position:relative;overflow:hidden}
+.about-img-box::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(200,153,58,0.03) 20px,rgba(200,153,58,0.03) 21px)}
+.about-cross-large{font-size:6rem;color:rgba(200,153,58,0.25);position:absolute;top:1rem;right:2rem;line-height:1}
+.about-seal{width:140px;height:140px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;z-index:1}
+.about-seal .cross-sm{font-size:2.8rem;color:var(--gold);line-height:1}
+.about-seal .est{font-family:var(--font-head);font-size:0.65rem;letter-spacing:0.2em;color:rgba(200,153,58,0.7);text-transform:uppercase;margin-top:0.2rem}
+.about-seal-name{font-family:var(--font-head);font-size:1.1rem;color:var(--white);letter-spacing:0.12em;position:relative;z-index:1}
+.about-seal-tag{font-family:var(--font-serif);font-size:0.9rem;color:rgba(255,255,255,0.5);font-style:italic;position:relative;z-index:1}
+.about-accent{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;background:var(--gold);border-radius:1px;opacity:0.12}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.val{padding:1.1rem;border-left:3px solid var(--gold);background:var(--cream)}
+.val h4{font-family:var(--font-head);font-size:0.9rem;color:var(--maroon-dark);letter-spacing:0.05em;margin-bottom:0.3rem}
+.val p{font-family:var(--font-sans);font-size:0.82rem;color:var(--gray);line-height:1.6;font-weight:300}
+
+/* ── PRINCIPAL MESSAGE ── */
+.principal-bg{background:var(--cream)}
+.principal-wrap{display:grid;grid-template-columns:300px 1fr;gap:4rem;align-items:start}
+.principal-card{background:var(--white);border:1px solid #ddd5c8;padding:2rem;text-align:center;position:sticky;top:88px;border-radius:2px}
+.principal-avatar{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--maroon),var(--maroon-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:2rem;color:var(--white);margin:0 auto 1.2rem;border:3px solid var(--gold)}
+.principal-name{font-family:var(--font-head);font-size:1.1rem;color:var(--maroon-dark);letter-spacing:0.05em;margin-bottom:0.2rem}
+.principal-title{font-family:var(--font-sans);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:0.5rem}
+.principal-qual{font-family:var(--font-sans);font-size:0.8rem;color:var(--gray);font-weight:300;line-height:1.5}
+.principal-sig{font-family:var(--font-serif);font-size:1.5rem;font-style:italic;color:var(--maroon);margin-top:1rem}
+.principal-msg blockquote{font-family:var(--font-serif);font-size:1.5rem;color:var(--maroon);font-style:italic;line-height:1.5;margin-bottom:1.5rem;padding-left:1.5rem;border-left:3px solid var(--gold)}
+.principal-msg p{font-family:var(--font-serif);font-size:1.05rem;color:var(--gray);line-height:1.9;margin-bottom:1.2rem}
+
+/* ── ACADEMICS ── */
+.academics-bg{background:var(--maroon-dark)}
+.academics-bg .sec-title{color:var(--white)}
+.academics-bg .sec-sub{color:rgba(255,255,255,0.6)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.prog{background:rgba(255,255,255,0.04);border:1px solid rgba(200,153,58,0.18);padding:2rem;border-radius:1px;transition:all 0.3s;cursor:default}
+.prog:hover{background:rgba(200,153,58,0.08);border-color:rgba(200,153,58,0.4);transform:translateY(-3px)}
+.prog-num{font-family:var(--font-head);font-size:2.5rem;color:rgba(200,153,58,0.25);letter-spacing:0.05em;line-height:1;margin-bottom:0.8rem}
+.prog h3{font-family:var(--font-head);font-size:1.15rem;color:var(--white);letter-spacing:0.05em;margin-bottom:0.5rem}
+.prog-range{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:0.8rem}
+.prog p{font-family:var(--font-sans);font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.7;font-weight:300}
+.prog-link{display:inline-block;margin-top:1rem;font-family:var(--font-head);font-size:0.75rem;letter-spacing:0.1em;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(200,153,58,0.4);padding-bottom:2px;transition:all 0.2s}
+.prog-link:hover{color:var(--gold-light);border-bottom-color:var(--gold-light)}
+
+/* ── NEWS ── */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.news-card{border-bottom:2px solid transparent;transition:border-color 0.3s;padding-bottom:1.2rem;cursor:default}
+.news-card:hover{border-bottom-color:var(--gold)}
+.news-thumb{height:180px;border-radius:1px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden}
+.news-date{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:0.5rem}
+.news-card h3{font-family:var(--font-head);font-size:1.05rem;color:var(--maroon-dark);letter-spacing:0.02em;line-height:1.35;margin-bottom:0.6rem}
+.news-card p{font-family:var(--font-sans);font-size:0.84rem;color:var(--gray);line-height:1.7;font-weight:300}
+
+/* ── ADMISSIONS ── */
+.adm-bg{background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--blue) 100%)}
+.adm-bg .sec-title{color:var(--white)}
+.adm-bg .sec-sub{color:rgba(255,255,255,0.6)}
+.adm-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.adm-steps{display:flex;flex-direction:column;gap:0}
+.adm-step{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.adm-step:last-child{border-bottom:none}
+.step-circle{min-width:40px;height:40px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1rem;color:var(--gold);font-weight:700}
+.adm-step h4{font-family:var(--font-head);font-size:1rem;color:var(--white);letter-spacing:0.04em;margin-bottom:0.3rem}
+.adm-step p{font-family:var(--font-sans);font-size:0.84rem;color:rgba(255,255,255,0.55);line-height:1.6;font-weight:300}
+.adm-notice{margin-top:2rem;padding:1.2rem 1.5rem;background:rgba(200,153,58,0.12);border-left:3px solid var(--gold);border-radius:1px}
+.adm-notice p{font-family:var(--font-sans);font-size:0.84rem;color:rgba(255,255,255,0.7);font-weight:300;line-height:1.6}
+.adm-notice strong{color:var(--gold-light)}
+.adm-form-box{background:rgba(255,255,255,0.06);border:1px solid rgba(200,153,58,0.2);padding:2.5rem;border-radius:1px}
+.adm-form-box h3{font-family:var(--font-head);font-size:1.3rem;color:var(--white);letter-spacing:0.05em;margin-bottom:1.8rem}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.f-group{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem}
+.f-group label{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);font-weight:300}
+.f-group input,.f-group select{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:var(--white);padding:0.7rem 0.9rem;font-family:var(--font-serif);font-size:0.92rem;border-radius:1px;outline:none;transition:border-color 0.2s;width:100%}
+.f-group input:focus,.f-group select:focus{border-color:var(--gold)}
+.f-group select option{background:#4e0f1c}
+.f-submit{width:100%;background:var(--gold);color:var(--maroon-dark);border:none;padding:0.95rem;font-family:var(--font-head);font-size:0.9rem;font-weight:700;letter-spacing:0.1em;cursor:pointer;border-radius:1px;transition:background 0.2s;margin-top:0.5rem}
+.f-submit:hover{background:var(--gold-light)}
+.f-success{display:none;margin-top:1rem;padding:0.8rem 1rem;background:rgba(200,153,58,0.15);border:1px solid rgba(200,153,58,0.3);border-radius:1px;color:var(--gold-light);font-family:var(--font-sans);font-size:0.84rem;text-align:center}
+
+/* ── STAFF ── */
+.staff-bg{background:var(--cream)}
+.staff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+.staff-card{text-align:center;background:var(--white);padding:1.8rem 1.2rem;border:1px solid #ddd5c8;border-radius:1px;transition:all 0.3s}
+.staff-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 30px rgba(123,28,46,0.1)}
+.staff-av{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1.5rem;color:var(--white);border:2px solid var(--gold)}
+.staff-card h4{font-family:var(--font-head);font-size:0.95rem;color:var(--maroon-dark);letter-spacing:0.03em;margin-bottom:0.25rem}
+.staff-card .role{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.staff-card .qual{font-family:var(--font-sans);font-size:0.78rem;color:var(--gray);font-weight:300;margin-top:0.4rem;line-height:1.5}
+
+/* ── CALENDAR ── */
+.cal-grid{display:grid;grid-template-columns:240px 1fr;gap:2.5rem;margin-top:3rem;align-items:start}
+.cal-nav{display:flex;flex-direction:column;gap:0.5rem}
+.cal-btn{padding:0.75rem 1.2rem;background:none;border:1px solid #ddd5c8;text-align:left;cursor:pointer;font-family:var(--font-head);font-size:0.85rem;color:var(--maroon-dark);border-radius:1px;transition:all 0.2s;letter-spacing:0.03em}
+.cal-btn.active{background:var(--maroon-dark);color:var(--white);border-color:var(--maroon-dark)}
+.cal-btn:hover:not(.active){border-color:var(--gold);color:var(--maroon)}
+.cal-legend{margin-top:1.2rem;padding:1rem;background:var(--white);border:1px solid #ddd5c8;border-radius:1px}
+.cal-legend p{font-family:var(--font-sans);font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-bottom:0.6rem}
+.leg-item{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem}
+.leg-dot{width:10px;height:10px;border-radius:1px}
+.leg-item span{font-family:var(--font-sans);font-size:0.78rem;color:var(--gray);font-weight:300}
+.cal-events{display:flex;flex-direction:column;gap:0.9rem}
+.cal-ev{display:flex;gap:1.2rem;padding:1.1rem;background:var(--white);border:1px solid #ddd5c8;border-radius:1px}
+.cal-ev.academic{border-left:4px solid var(--gold)}
+.cal-ev.sport{border-left:4px solid #2a6496}
+.cal-ev.culture{border-left:4px solid #3d7a3a}
+.cal-ev.exam{border-left:4px solid #b03020}
+.cal-ev.faith{border-left:4px solid #7b1c2e}
+.ev-date{min-width:42px;text-align:center}
+.ev-day{font-family:var(--font-head);font-size:1.5rem;color:var(--maroon-dark);font-weight:700;line-height:1}
+.ev-mon{font-family:var(--font-sans);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray)}
+.ev-info h4{font-family:var(--font-head);font-size:0.95rem;color:var(--maroon-dark);margin-bottom:0.2rem;letter-spacing:0.02em}
+.ev-info p{font-family:var(--font-sans);font-size:0.82rem;color:var(--gray);font-weight:300;line-height:1.5}
+.ev-tag{display:inline-block;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;border-radius:1px;margin-top:0.3rem;font-weight:700}
+.ev-tag.academic{background:#fef3d0;color:#7a5800}
+.ev-tag.sport{background:#d0e6f5;color:#0d3d6b}
+.ev-tag.culture{background:#d5ecd4;color:#1a4d18}
+.ev-tag.exam{background:#fbd9d3;color:#7a1a0e}
+.ev-tag.faith{background:#f5d5db;color:#5a0f1c}
+
+/* ── CONTACT ── */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.contact-info h3{font-family:var(--font-head);font-size:1.2rem;color:var(--maroon-dark);letter-spacing:0.05em;margin-bottom:1.5rem}
+.c-item{display:flex;gap:1rem;margin-bottom:1.3rem;align-items:flex-start}
+.c-icon{width:38px;height:38px;min-width:38px;background:var(--cream);border:1px solid #ddd5c8;border-radius:1px;display:flex;align-items:center;justify-content:center}
+.c-icon svg{width:16px;height:16px;fill:var(--maroon)}
+.c-item strong{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:0.2rem}
+.c-item p{font-family:var(--font-serif);font-size:0.95rem;color:var(--gray);line-height:1.6}
+.map-box{height:220px;background:linear-gradient(145deg,var(--maroon-dark),var(--blue));border-radius:1px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;margin-top:1rem}
+.map-box svg{width:28px;height:28px;fill:rgba(200,153,58,0.6)}
+.map-box p{font-family:var(--font-sans);font-size:0.8rem;color:rgba(255,255,255,0.5);font-weight:300;text-align:center;padding:0 1rem}
+.contact-form{background:var(--cream);padding:2.5rem;border:1px solid #ddd5c8;border-radius:1px}
+.contact-form h3{font-family:var(--font-head);font-size:1.2rem;color:var(--maroon-dark);letter-spacing:0.05em;margin-bottom:1.8rem}
+.cf{margin-bottom:1rem}
+.cf label{display:block;font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);font-weight:300;margin-bottom:0.4rem}
+.cf input,.cf textarea,.cf select{width:100%;background:var(--white);border:1px solid #d4cec4;padding:0.7rem 0.9rem;font-family:var(--font-serif);font-size:0.92rem;color:var(--dark);border-radius:1px;outline:none;transition:border-color 0.2s}
+.cf input:focus,.cf textarea:focus,.cf select:focus{border-color:var(--gold)}
+.cf textarea{resize:vertical;min-height:90px}
+.cf-btn{width:100%;background:var(--maroon-dark);color:var(--white);border:none;padding:0.9rem;font-family:var(--font-head);font-size:0.88rem;font-weight:700;letter-spacing:0.1em;cursor:pointer;border-radius:1px;transition:background 0.2s;margin-top:0.3rem}
+.cf-btn:hover{background:var(--maroon)}
+.cf-ok{display:none;margin-top:0.75rem;padding:0.7rem;background:#d5ecd4;border-radius:1px;color:#1a4d18;font-family:var(--font-sans);font-size:0.84rem;text-align:center}
+
+/* ── FOOTER ── */
+footer{background:#1a0a0e;color:rgba(255,255,255,0.55);padding:4rem 2rem 1.5rem}
+.footer-in{max-width:1140px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand h3{font-family:var(--font-head);font-size:1.2rem;color:var(--white);letter-spacing:0.08em;margin-bottom:0.4rem}
+.footer-brand .foot-motto{font-family:var(--font-serif);font-size:0.9rem;font-style:italic;color:var(--gold);margin-bottom:0.8rem}
+.footer-brand p{font-family:var(--font-sans);font-size:0.84rem;line-height:1.7;font-weight:300;max-width:220px}
+.foot-col h4{font-family:var(--font-sans);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:1rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.foot-col ul li a{color:rgba(255,255,255,0.5);text-decoration:none;font-family:var(--font-sans);font-size:0.84rem;font-weight:300;transition:color 0.2s}
+.foot-col ul li a:hover{color:var(--gold-light)}
+.footer-bot{border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-sans);font-size:0.76rem;flex-wrap:wrap;gap:0.5rem}
+.footer-bot a{color:rgba(255,255,255,0.35);text-decoration:none}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-content,.about-wrap,.principal-wrap,.adm-wrap,.contact-wrap{grid-template-columns:1fr}
+  .hero-content{gap:2rem;padding-top:88px}
+  .prog-grid,.news-grid,.staff-grid,.footer-top{grid-template-columns:1fr 1fr}
+  .cal-grid{grid-template-columns:1fr}
+  .nav-links,.nav-apply{display:none}
+  .hamburger{display:flex}
+  .principal-card{position:static}
+}
+@media(max-width:600px){
+  .prog-grid,.news-grid,.staff-grid,.footer-top,.hero-stats-row,.f-row{grid-template-columns:1fr}
+  section{padding:3.5rem 1.25rem}
+  .hero-left{padding:2rem 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav" class="top">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">
+      <div class="nav-crest"><div class="cross">✝</div></div>
+      <div class="nav-logo-text">
+        <span class="name">St. Mary's School</span>
+        <span class="tagline">Dimapur, Nagaland</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#principal">Principal</a></li>
+      <li><a href="#academics">Academics</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#staff">Faculty</a></li>
+      <li><a href="#calendar">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-apply" href="#admissions">Apply Now</a>
+    <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#principal" onclick="closeMob()">Principal's Message</a>
+  <a href="#academics" onclick="closeMob()">Academics</a>
+  <a href="#news" onclick="closeMob()">News</a>
+  <a href="#admissions" onclick="closeMob()">Admissions</a>
+  <a href="#staff" onclick="closeMob()">Faculty</a>
+  <a href="#calendar" onclick="closeMob()">Events</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-cross-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge"><div class="dot"></div><span>Est. 1965 &mdash; Diocese of Kohima</span></div>
+      <h1>
+        <span class="school-full">St. Mary's School</span>
+        Faith, Knowledge<br>&amp; Service
+      </h1>
+      <div class="hero-divider"></div>
+      <p>Rooted in Christian values and a commitment to excellence, St. Mary's School has been shaping the minds and hearts of Nagaland's youth from Kindergarten through Higher Secondary for over five decades.</p>
+      <p class="hero-motto">✝ &nbsp; Lux et Veritas &nbsp; ✝ &nbsp; Light and Truth</p>
+      <div class="hero-btns">
+        <a href="#admissions" class="btn-gold">Begin Enrolment</a>
+        <a href="#about" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-emblem">
+        <span class="big-cross">✝</span>
+        <div class="emblem-name">St. Mary's School</div>
+        <div class="emblem-loc">Church Road, Near New Market, Dimapur – 797112, Nagaland</div>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hstat"><span class="hstat-num">59+</span><span class="hstat-lbl">Years</span></div>
+        <div class="hstat"><span class="hstat-num">2,400+</span><span class="hstat-lbl">Students</span></div>
+        <div class="hstat"><span class="hstat-num">96%</span><span class="hstat-lbl">Pass Rate</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-visual reveal">
+        <div class="about-img-box">
+          <div class="about-cross-large">✝</div>
+          <div class="about-seal">
+            <div class="cross-sm">✝</div>
+            <div class="est">Est. 1965</div>
+          </div>
+          <div class="about-seal-name">St. Mary's School</div>
+          <div class="about-seal-tag">"Lux et Veritas"</div>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+      <div class="reveal">
+        <p class="sec-label">Our Heritage</p>
+        <h2 class="sec-title">A Legacy of Faith &amp; Learning</h2>
+        <div class="sec-divider"></div>
+        <p class="sec-sub" style="margin-bottom:1rem">Founded in 1965 by the Diocese of Kohima, St. Mary's School stands as one of Nagaland's most respected institutions of learning. Located on Church Road near New Market, Dimapur, our school has nurtured generations of leaders, scholars, and servants of society.</p>
+        <p class="sec-sub">We believe that true education encompasses intellectual formation, moral integrity, spiritual growth, and compassionate service — preparing every student not just for examinations, but for life.</p>
+        <div class="values">
+          <div class="val"><h4>Academic Excellence</h4><p>Rigorous curriculum from KG to Class XII, consistently achieving top results in NBSE and CBSE boards.</p></div>
+          <div class="val"><h4>Christian Values</h4><p>Faith, compassion, integrity, and service to community woven into every aspect of school life.</p></div>
+          <div class="val"><h4>Holistic Development</h4><p>Sports, arts, music, debate, and NCC — building well-rounded young citizens of Nagaland.</p></div>
+          <div class="val"><h4>Inclusive Community</h4><p>A caring school family welcoming students of all backgrounds across the Dimapur region.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPAL'S MESSAGE -->
+<section id="principal" class="principal-bg">
+  <div class="container">
+    <div class="principal-wrap">
+      <div class="principal-card reveal">
+        <div class="principal-avatar">SR</div>
+        <div class="principal-name">Sr. Rosemary Tep</div>
+        <div class="principal-title">Principal</div>
+        <div class="principal-qual">M.Ed. (Education Leadership)<br>B.Sc., B.Ed.<br>25 Years in Education</div>
+        <div class="principal-sig">Sr. Rosemary Tep</div>
+      </div>
+      <div class="principal-msg reveal">
+        <p class="sec-label">From the Principal's Desk</p>
+        <h2 class="sec-title">A Message of Welcome</h2>
+        <div class="sec-divider"></div>
+        <blockquote>"Education is not the filling of a bucket, but the lighting of a fire."</blockquote>
+        <p>Dear Parents, Students, and Friends of St. Mary's School,</p>
+        <p>It is with great joy and a deep sense of gratitude that I welcome you to our school community. St. Mary's School has, for nearly six decades, been a place where young people discover their God-given potential and are empowered to make a meaningful difference in the world around them.</p>
+        <p>Our dedicated faculty, rooted in the traditions of our founding mission, work tirelessly to provide every child — from the youngest in Kindergarten to our senior students preparing for their board examinations — with an education that is both challenging and compassionate.</p>
+        <p>We invite you to be a partner in this great work. Together, as parents, teachers, and students, we build a community where faith, knowledge, and service are not merely words on a wall, but a living reality experienced every day in our classrooms, on our playgrounds, and in our chapels.</p>
+        <p>God bless you and welcome to St. Mary's.</p>
+        <p style="font-family:var(--font-serif);font-size:1.1rem;font-style:italic;color:var(--maroon);margin-top:1rem">Yours in Mission,<br><strong>Sr. Rosemary Tep</strong><br><span style="font-size:0.85rem;color:var(--gray)">Principal, St. Mary's School, Dimapur</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="academics-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label" style="color:var(--gold)">Academic Programmes</p>
+      <h2 class="sec-title">From Kindergarten to Class XII</h2>
+      <p class="sec-sub">Our curriculum is affiliated with the Nagaland Board of School Education (NBSE) and provides a comprehensive, values-based education at every level.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog reveal reveal-delay-1">
+        <div class="prog-num">01</div>
+        <h3>Pre-Primary & Kindergarten</h3>
+        <div class="prog-range">KG – Class I</div>
+        <p>A loving, play-based foundation building early literacy, numeracy, creativity, and social skills in a safe Christian environment.</p>
+        <a href="#admissions" class="prog-link">Enrol →</a>
+      </div>
+      <div class="prog reveal reveal-delay-2">
+        <div class="prog-num">02</div>
+        <h3>Primary School</h3>
+        <div class="prog-range">Classes II – V</div>
+        <p>Core subjects with specialist teachers in Science, Mathematics, English, Hindi, Nagamese, and Environmental Studies alongside arts and sport.</p>
+        <a href="#admissions" class="prog-link">Enrol →</a>
+      </div>
+      <div class="prog reveal reveal-delay-3">
+        <div class="prog-num">03</div>
+        <h3>Middle School</h3>
+        <div class="prog-range">Classes VI – VIII</div>
+        <p>Broadened curriculum including Social Sciences, Computer Science, and Languages. Regular assessments aligned with NBSE guidelines.</p>
+        <a href="#admissions" class="prog-link">Enrol →</a>
+      </div>
+      <div class="prog reveal reveal-delay-1">
+        <div class="prog-num">04</div>
+        <h3>Secondary School (HSLC)</h3>
+        <div class="prog-range">Classes IX – X</div>
+        <p>Rigorous preparation for the High School Leaving Certificate (HSLC) examinations with experienced subject teachers and structured revision programmes.</p>
+        <a href="#admissions" class="prog-link">Enrol →</a>
+      </div>
+      <div class="prog reveal reveal-delay-2">
+        <div class="prog-num">05</div>
+        <h3>Higher Secondary (HSSLC)</h3>
+        <div class="prog-range">Classes XI – XII</div>
+        <p>Science and Arts streams for the Higher Secondary School Leaving Certificate, with career counselling and university pathway guidance for all students.</p>
+        <a href="#admissions" class="prog-link">Enrol →</a>
+      </div>
+      <div class="prog reveal reveal-delay-3">
+        <div class="prog-num">06</div>
+        <h3>Co-Curricular &amp; Faith</h3>
+        <div class="prog-range">All Classes</div>
+        <p>NCC, Scouts, Debate, Choir, Drama, Visual Arts, Athletics, Football, Basketball, Morning Assembly and Chapel — forming the whole person.</p>
+        <a href="#about" class="prog-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:0">
+      <div>
+        <p class="sec-label">Latest News</p>
+        <h2 class="sec-title">News &amp; Announcements</h2>
+      </div>
+      <a href="#news" class="btn-gold" style="font-size:0.75rem;padding:0.65rem 1.4rem">All News →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#4e0f1c,#7b1c2e)">
+          <span style="font-family:var(--font-head);color:var(--gold);font-size:1rem;text-align:center;padding:1rem;letter-spacing:0.1em">HSSLC<br>RESULTS 2024</span>
+        </div>
+        <p class="news-date">18 April 2025</p>
+        <h3>St. Mary's Students Excel in HSSLC 2024 Board Examinations</h3>
+        <p>Our Class XII students have once again achieved outstanding results in the NBSE board examinations, with 6 students placing in the state's top 20 merit list. Congratulations to all!</p>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#1a3a5c,#2a6496)">
+          <span style="font-size:3.5rem">🏆</span>
+        </div>
+        <p class="news-date">2 March 2025</p>
+        <h3>St. Mary's Wins Inter-School Science Olympiad, Dimapur District</h3>
+        <p>Our students claimed first place at the 2025 Dimapur District Science Olympiad, with exceptional performances in Physics, Chemistry, and Biology categories.</p>
+      </div>
+      <div class="news-card reveal">
+        <div class="news-thumb" style="background:linear-gradient(135deg,#1a4d18,#3d7a3a)">
+          <span style="font-size:3.5rem">🎭</span>
+        </div>
+        <p class="news-date">10 January 2025</p>
+        <h3>Annual Cultural Fest "Horizon 2025" Celebrates Naga Heritage</h3>
+        <p>Over 500 students performed at our Annual Cultural Festival, showcasing the rich traditions of Nagaland through dance, music, drama, and traditional craft exhibitions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="adm-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label" style="color:var(--gold)">Enrolments</p>
+      <h2 class="sec-title">Join St. Mary's Family</h2>
+      <p class="sec-sub">We welcome applications from students of all backgrounds for the 2025–26 academic year. Our admissions process is straightforward, transparent, and guided by our commitment to serving the community.</p>
+    </div>
+    <div class="adm-wrap">
+      <div class="reveal">
+        <div class="adm-steps">
+          <div class="adm-step"><div class="step-circle">1</div><div><h4>Submit Enquiry</h4><p>Fill the online or offline enquiry form. Our admissions office will respond within 2 working days.</p></div></div>
+          <div class="adm-step"><div class="step-circle">2</div><div><h4>School Visit</h4><p>Visit our campus on Church Road, meet the admissions coordinator, and take a guided school tour.</p></div></div>
+          <div class="adm-step"><div class="step-circle">3</div><div><h4>Submit Application</h4><p>Submit the formal application form with previous academic records, transfer certificate, and required documents.</p></div></div>
+          <div class="adm-step"><div class="step-circle">4</div><div><h4>Interaction & Admission</h4><p>A brief interaction with the student and parents, followed by issue of the admission letter upon approval.</p></div></div>
+        </div>
+        <div class="adm-notice">
+          <p><strong>2025–26 Admissions Now Open.</strong> Limited seats available in select classes. Students seeking admission to Class XI must await HSLC results. Contact the school office for details.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="adm-form-box">
+          <h3>Admission Enquiry</h3>
+          <div class="f-row">
+            <div class="f-group"><label>Parent / Guardian Name</label><input type="text" placeholder="Full name"></div>
+            <div class="f-group"><label>Student Name</label><input type="text" placeholder="Student's name"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>Mobile Number</label><input type="tel" placeholder="+91 98xxx xxxxx"></div>
+            <div class="f-group"><label>Email Address</label><input type="email" placeholder="email@example.com"></div>
+          </div>
+          <div class="f-row">
+            <div class="f-group"><label>Class Applying For</label>
+              <select>
+                <option value="">Select class</option>
+                <option>Kindergarten</option>
+                <option>Class I</option><option>Class II</option><option>Class III</option>
+                <option>Class IV</option><option>Class V</option><option>Class VI</option>
+                <option>Class VII</option><option>Class VIII</option><option>Class IX</option>
+                <option>Class X</option><option>Class XI (Science)</option><option>Class XI (Arts)</option><option>Class XII (Science)</option><option>Class XII (Arts)</option>
+              </select>
+            </div>
+            <div class="f-group"><label>Academic Year</label>
+              <select><option>2025–26</option><option>2026–27</option></select>
+            </div>
+          </div>
+          <button class="f-submit" onclick="submitAdm()">Submit Enquiry ✝</button>
+          <div class="f-success" id="admOk">Thank you! Our admissions team will contact you within 2 working days. God bless.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff" class="staff-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Our Faculty</p>
+      <h2 class="sec-title">Leadership &amp; Teaching Staff</h2>
+      <p class="sec-sub">Our school is led by dedicated religious sisters and experienced educators committed to the holistic development of every child entrusted to our care.</p>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:var(--maroon-dark)">SR</div>
+        <h4>Sr. Rosemary Tep</h4>
+        <div class="role">Principal</div>
+        <div class="qual">M.Ed., B.Sc., B.Ed.<br>25 Years in Education</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#1a3a5c">SV</div>
+        <h4>Sr. Veronica Ao</h4>
+        <div class="role">Vice Principal</div>
+        <div class="qual">M.A. (English), B.Ed.<br>Head of Secondary</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#3d7a3a">MZ</div>
+        <h4>Mr. Zubemo Kikon</h4>
+        <div class="role">Head of Primary</div>
+        <div class="qual">B.Ed. (Primary), 18 yrs<br>Certified NLP Practitioner</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#2a6496">RL</div>
+        <h4>Ms. Renu Longkumer</h4>
+        <div class="role">Head of Science</div>
+        <div class="qual">M.Sc. Chemistry, B.Ed.<br>NBSE Paper Setter</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#7b5e2a">AT</div>
+        <h4>Mr. Ato Tzüdir</h4>
+        <div class="role">Head of Mathematics</div>
+        <div class="qual">M.Sc. Mathematics<br>22 Years Teaching</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#6a4c9c">SC</div>
+        <h4>Ms. Senti Chishi</h4>
+        <div class="role">Head of Arts &amp; Culture</div>
+        <div class="qual">MFA, Music &amp; Drama<br>NCC Officer (Captain)</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#7b1c2e">KM</div>
+        <h4>Mr. Kevin Meren</h4>
+        <div class="role">Head of Sports</div>
+        <div class="qual">B.P.Ed., State Level Athlete<br>Football & Athletics Coach</div>
+      </div>
+      <div class="staff-card reveal">
+        <div class="staff-av" style="background:#1a4d18">SP</div>
+        <h4>Ms. Saloni Phom</h4>
+        <div class="role">Counsellor &amp; Welfare</div>
+        <div class="qual">M.A. Psychology<br>Certified School Counsellor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">School Calendar</p>
+      <h2 class="sec-title">Term Dates &amp; Events 2025</h2>
+      <p class="sec-sub">Important academic dates, sports meets, cultural events, faith celebrations, and examination schedules throughout the school year.</p>
+    </div>
+    <div class="cal-grid reveal">
+      <div>
+        <div class="cal-nav" id="calNav"></div>
+        <div class="cal-legend">
+          <p>Legend</p>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--gold)"></div><span>Academic</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#2a6496"></div><span>Sports</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#3d7a3a"></div><span>Culture & Arts</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#b03020"></div><span>Examinations</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--maroon)"></div><span>Faith & Chapel</span></div>
+        </div>
+      </div>
+      <div id="calEvts"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Get in Touch</p>
+      <h2 class="sec-title">Contact St. Mary's School</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="reveal">
+        <div class="contact-info">
+          <h3>School Office</h3>
+          <div class="c-item">
+            <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><strong>Address</strong><p>Church Road, Near New Market,<br>Dimapur – 797 112, Nagaland, India</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+            <div><strong>Phone</strong><p>+91 3862 – 225 XXX (Office)<br>+91 9436 – XXX XXX (Admissions)</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><strong>Email</strong><p>principal@stmarysdimapur.edu.in<br>admissions@stmarysdimapur.edu.in</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+            <div><strong>Office Hours</strong><p>Monday – Saturday: 8:00 AM – 3:30 PM<br>Closed on Sundays & Public Holidays</p></div>
+          </div>
+        </div>
+        <div class="map-box">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <p>Church Road, Near New Market<br>Dimapur, Nagaland</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-form">
+          <h3>Send Us a Message</h3>
+          <div class="cf"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+          <div class="cf"><label>Email / Phone</label><input type="text" placeholder="email or phone number"></div>
+          <div class="cf"><label>Subject</label>
+            <select><option>General Enquiry</option><option>Admissions</option><option>Academic Matters</option><option>Fee Structure</option><option>Events</option><option>Other</option></select>
+          </div>
+          <div class="cf"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+          <button class="cf-btn" onclick="submitCF()">Send Message</button>
+          <div class="cf-ok" id="cfOk">Your message has been received. We will respond within 1–2 working days. God bless you.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>✝ St. Mary's School</h3>
+        <div class="foot-motto">Lux et Veritas — Light and Truth</div>
+        <p>Church Road, Near New Market, Dimapur – 797112, Nagaland. Affiliated to NBSE. Est. 1965 by the Diocese of Kohima.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#principal">Principal's Desk</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#staff">Faculty</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>School Life</h4>
+        <ul>
+          <li><a href="#academics">Primary School</a></li>
+          <li><a href="#academics">Middle School</a></li>
+          <li><a href="#academics">HSLC / HSSLC</a></li>
+          <li><a href="#academics">NCC & Scouts</a></li>
+          <li><a href="#calendar">Events Calendar</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact">Church Road, Dimapur</a></li>
+          <li><a href="#contact">Nagaland – 797 112</a></li>
+          <li><a href="#contact">+91 3862 – 225 XXX</a></li>
+          <li><a href="#contact">principal@stmarysdimapur.edu.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2025 St. Mary's School, Dimapur, Nagaland. All rights reserved.</span>
+      <span><a href="#contact">Privacy Policy</a> &nbsp;·&nbsp; <a href="#contact">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('mainNav');
+  n.className=window.scrollY>60?'scrolled':'top';
+});
+document.getElementById('ham').addEventListener('click',()=>{
+  document.getElementById('mobMenu').classList.toggle('open');
+});
+function closeMob(){document.getElementById('mobMenu').classList.remove('open')}
+
+// CALENDAR DATA
+const calData={
+  "January":[
+    {day:2,type:"academic",title:"School Reopens – New Session",desc:"All classes resume. Welcome Assembly 8:00 AM in the school hall."},
+    {day:15,type:"faith",title:"Feast of the Holy Name of Jesus",desc:"Special chapel service. Students attend in formal uniform."},
+    {day:26,type:"academic",title:"Republic Day Celebration",desc:"Flag hoisting, parade, and cultural programme. All students must attend."}
+  ],
+  "February":[
+    {day:5,type:"sport",title:"Inter-House Football Tournament",desc:"Senior boys football tournament begins. All houses participating."},
+    {day:14,type:"culture",title:"Science Exhibition & Fair",desc:"Classes VI–XII present projects. Parents invited 10 AM – 1 PM."},
+    {day:22,type:"exam",title:"Unit Test I – Classes IX to XII",desc:"First unit assessment. Timetable available on the school notice board."}
+  ],
+  "March":[
+    {day:8,type:"culture",title:"International Women's Day Assembly",desc:"Special assembly honouring women leaders. Student speeches and performances."},
+    {day:19,type:"faith",title:"Feast of St. Joseph",desc:"School chapel service. Patron saints' feast. Classes end at 12:30 PM."},
+    {day:28,type:"exam",title:"Half-Yearly Examinations Begin",desc:"Classes I–VIII half-yearly exams commence. Full timetable on portal."}
+  ],
+  "April":[
+    {day:10,type:"faith",title:"Good Friday Observance",desc:"School closed. Solemn prayer service for Catholic students at 9 AM."},
+    {day:14,type:"culture",title:"Horizon Cultural Festival",desc:"Annual cultural fest. All students perform. Community invited. 4 PM – 8 PM."},
+    {day:24,type:"academic",title:"Term II Commences",desc:"Summer break ends. All students return. New timetable in effect."}
+  ],
+  "May":[
+    {day:3,type:"sport",title:"Inter-School Athletics Meet",desc:"District-level athletics meet. St. Mary's team competes at Municipal Stadium."},
+    {day:16,type:"culture",title:"Mother's Day Programme",desc:"Primary students present special programme for mothers. 9 AM, School Auditorium."},
+    {day:24,type:"exam",title:"Annual Examination – Classes IX & XI",desc:"Annual board-preparatory examinations begin for Class IX and XI students."}
+  ],
+  "June":[
+    {day:4,type:"academic",title:"Prize Distribution & Closing Day",desc:"Annual Prize Day ceremony. Chief Guest: District Commissioner, Dimapur. 10 AM."},
+    {day:7,type:"academic",title:"Summer Vacation Begins",desc:"School closed for summer vacation. Classes resume in the third week of July."},
+    {day:25,type:"exam",title:"NBSE Class X & XII Results",desc:"Board examination results expected to be published. Students check NBSE portal."}
+  ]
+};
+const months=Object.keys(calData);
+let activeMonth=months[0];
+function renderCal(){
+  document.getElementById('calNav').innerHTML=months.map(m=>`<button class="cal-btn${m===activeMonth?' active':''}" onclick="setMonth('${m}')">${m}</button>`).join('');
+  document.getElementById('calEvts').innerHTML=(calData[activeMonth]||[]).map(e=>`
+    <div class="cal-ev ${e.type}">
+      <div class="ev-date"><div class="ev-day">${e.day}</div><div class="ev-mon">${activeMonth.slice(0,3)}</div></div>
+      <div class="ev-info"><h4>${e.title}</h4><p>${e.desc}</p><span class="ev-tag ${e.type}">${e.type.charAt(0).toUpperCase()+e.type.slice(1)}</span></div>
+    </div>`).join('');
+}
+function setMonth(m){activeMonth=m;renderCal()}
+renderCal();
+
+// FORMS
+function submitAdm(){
+  const el=document.getElementById('admOk');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',6000);
+}
+function submitCF(){
+  const el=document.getElementById('cfOk');
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',6000);
+}
+
+// REVEAL ON SCROLL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

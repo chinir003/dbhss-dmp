@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Don Bosco Higher Secondary School – Dimapur, Nagaland</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#07090f;--navy:#0b1120;--blue:#0f2a5e;
+  --electric:#1a6fff;--sky:#3d9bff;--cyan:#00c2e0;
+  --lime:#b2f53c;--white:#ffffff;--offwhite:#f4f6fb;
+  --gray:#8a92a6;--muted:#c8d0e0;
+  --font-display:'Bebas Neue',Impact,sans-serif;
+  --font-body:'DM Sans',sans-serif;
+  --font-serif:'DM Serif Display',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;transition:all 0.35s}
+nav.top{background:transparent}
+nav.scrolled{background:rgba(7,9,15,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,111,255,0.2)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:70px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.logo-mark{width:44px;height:44px;background:var(--electric);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center}
+.logo-mark span{font-family:var(--font-display);font-size:1.3rem;color:var(--white);letter-spacing:0.05em}
+.logo-text .school{font-family:var(--font-display);font-size:1.1rem;color:var(--white);letter-spacing:0.12em;line-height:1}
+.logo-text .loc{font-family:var(--font-body);font-size:0.62rem;color:rgba(61,155,255,0.8);letter-spacing:0.2em;text-transform:uppercase;font-weight:300}
+.nav-links{display:flex;list-style:none;gap:0}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;padding:0.5rem 0.9rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--sky)}
+.nav-cta{background:var(--electric);color:var(--white);padding:0.5rem 1.4rem;font-family:var(--font-display);font-size:0.95rem;letter-spacing:0.12em;text-decoration:none;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background 0.2s}
+.nav-cta:hover{background:var(--sky)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.ham span{width:22px;height:2px;background:var(--white);display:block;transition:all 0.3s}
+.mob{display:none;position:fixed;top:70px;left:0;right:0;background:var(--navy);z-index:199;flex-direction:column;border-top:2px solid var(--electric)}
+.mob.open{display:flex}
+.mob a{color:rgba(255,255,255,0.8);text-decoration:none;padding:1rem 2rem;font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.06);font-weight:400;transition:color 0.2s}
+.mob a:hover{color:var(--sky)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:70px}
+.hero-geo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.geo-circle{position:absolute;border-radius:50%;border:1px solid rgba(26,111,255,0.15)}
+.geo-c1{width:600px;height:600px;top:-200px;right:-150px}
+.geo-c2{width:300px;height:300px;bottom:100px;left:-100px}
+.geo-c3{width:900px;height:900px;top:-400px;right:-400px;border-color:rgba(0,194,224,0.07)}
+.geo-line{position:absolute;background:linear-gradient(90deg,transparent,rgba(26,111,255,0.3),transparent);height:1px;width:100%}
+.geo-line1{top:35%}
+.geo-line2{top:65%}
+.geo-diag{position:absolute;width:2px;height:100%;background:linear-gradient(180deg,transparent,rgba(26,111,255,0.2),transparent);right:30%}
+.hero-glow{position:absolute;top:20%;right:15%;width:400px;height:400px;background:radial-gradient(circle,rgba(26,111,255,0.18) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;max-width:1200px;margin:0 auto;padding:0 2.5rem;width:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:center}
+.hero-eyebrow{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.5rem}
+.eyebrow-line{width:40px;height:2px;background:var(--electric)}
+.eyebrow-text{font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--sky);font-weight:500}
+.hero h1{font-family:var(--font-display);font-size:clamp(3.5rem,7vw,6.5rem);color:var(--white);line-height:0.92;letter-spacing:0.03em;margin-bottom:1.5rem}
+.hero h1 .accent{color:var(--electric);display:block}
+.hero h1 .thin{font-family:var(--font-serif);font-size:clamp(1.4rem,2.5vw,2.2rem);font-style:italic;color:var(--muted);display:block;margin-top:0.5rem;letter-spacing:0.02em;line-height:1.4}
+.hero-desc{font-size:1rem;color:rgba(255,255,255,0.6);line-height:1.8;font-weight:300;max-width:480px;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-elec{background:var(--electric);color:var(--white);padding:0.9rem 2.2rem;text-decoration:none;font-family:var(--font-display);font-size:1.1rem;letter-spacing:0.12em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:all 0.2s;display:inline-block}
+.btn-elec:hover{background:var(--sky);transform:translateX(3px)}
+.btn-outline{border:1px solid rgba(255,255,255,0.25);color:var(--white);padding:0.9rem 2.2rem;text-decoration:none;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;transition:all 0.2s;display:inline-block}
+.btn-outline:hover{border-color:var(--electric);color:var(--sky)}
+.hero-strip{display:flex;gap:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08)}
+.hstrip-item .num{font-family:var(--font-display);font-size:2rem;color:var(--electric);letter-spacing:0.05em}
+.hstrip-item .lbl{font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);font-weight:300;margin-top:0.1rem}
+.hero-right-panel{display:flex;flex-direction:column;gap:1.2rem}
+.info-card{background:rgba(255,255,255,0.04);border:1px solid rgba(26,111,255,0.2);padding:1.8rem;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--electric),var(--cyan))}
+.info-card-head{font-family:var(--font-display);font-size:1.5rem;color:var(--white);letter-spacing:0.08em;margin-bottom:0.8rem}
+.info-row{display:flex;align-items:flex-start;gap:0.8rem;margin-bottom:0.6rem}
+.info-icon{width:18px;height:18px;min-width:18px;margin-top:2px}
+.info-icon svg{width:18px;height:18px;fill:var(--sky)}
+.info-row p{font-size:0.88rem;color:rgba(255,255,255,0.6);font-weight:300;line-height:1.5}
+.quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem}
+.qs{background:rgba(26,111,255,0.12);border:1px solid rgba(26,111,255,0.25);padding:1rem;text-align:center}
+.qs-num{font-family:var(--font-display);font-size:1.6rem;color:var(--lime);letter-spacing:0.05em;display:block}
+.qs-lbl{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);display:block;margin-top:0.2rem}
+
+/* ── TICKER ── */
+.ticker-wrap{background:var(--electric);padding:0.6rem 0;overflow:hidden}
+.ticker-inner{display:flex;animation:ticker 30s linear infinite;white-space:nowrap}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-inner span{font-family:var(--font-display);font-size:0.9rem;letter-spacing:0.15em;color:var(--white);padding:0 3rem}
+.ticker-inner .sep{color:var(--lime);padding:0}
+
+/* ── ABOUT ── */
+.about-bg{background:var(--offwhite)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-visual{position:relative}
+.about-block{background:var(--navy);height:460px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem}
+.about-block::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--electric),var(--cyan))}
+.big-db{font-family:var(--font-display);font-size:10rem;color:rgba(26,111,255,0.1);position:absolute;bottom:-2rem;right:-1rem;letter-spacing:-0.05em;line-height:1}
+.about-year-badge{background:var(--electric);padding:0.8rem 2rem;font-family:var(--font-display);font-size:2rem;letter-spacing:0.1em;color:var(--white);position:relative;z-index:1}
+.about-school-name{font-family:var(--font-display);font-size:1.4rem;color:var(--white);letter-spacing:0.15em;position:relative;z-index:1;text-align:center;padding:0 2rem}
+.about-tagline{font-family:var(--font-serif);font-style:italic;color:rgba(255,255,255,0.45);font-size:0.95rem;position:relative;z-index:1}
+.about-float{position:absolute;top:-20px;right:-20px;width:100px;height:100px;background:var(--lime);opacity:0.15;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%)}
+.sec-label{font-family:var(--font-body);font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--electric);font-weight:700;margin-bottom:0.6rem}
+.sec-title{font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3rem);color:var(--navy);line-height:1;letter-spacing:0.04em;margin-bottom:1rem}
+.sec-bar{width:50px;height:3px;background:linear-gradient(90deg,var(--electric),var(--cyan));margin:1rem 0 1.5rem}
+.sec-sub{font-family:var(--font-body);font-size:1rem;color:var(--gray);line-height:1.8;font-weight:300;max-width:520px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.feat{padding:1.2rem;background:var(--white);border-top:3px solid var(--electric);transition:transform 0.2s,box-shadow 0.2s}
+.feat:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(26,111,255,0.1)}
+.feat-icon{font-size:1.4rem;margin-bottom:0.5rem}
+.feat h4{font-family:var(--font-display);font-size:1rem;letter-spacing:0.06em;color:var(--navy);margin-bottom:0.3rem}
+.feat p{font-size:0.82rem;color:var(--gray);line-height:1.6;font-weight:300}
+
+/* ── PRINCIPAL ── */
+.principal-wrap{display:grid;grid-template-columns:320px 1fr;gap:4rem;align-items:start}
+.p-card{background:var(--navy);padding:2.5rem;text-align:center;position:relative;overflow:hidden}
+.p-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--electric),var(--cyan))}
+.p-av{width:100px;height:100px;background:linear-gradient(135deg,var(--electric),var(--cyan));clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:2rem;color:var(--white);margin:0 auto 1.2rem;letter-spacing:0.05em}
+.p-name{font-family:var(--font-display);font-size:1.3rem;color:var(--white);letter-spacing:0.08em;margin-bottom:0.2rem}
+.p-title{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sky);font-weight:500;margin-bottom:0.8rem}
+.p-qual{font-size:0.82rem;color:var(--gray);font-weight:300;line-height:1.6}
+.p-sig{font-family:var(--font-serif);font-size:1.4rem;font-style:italic;color:var(--electric);margin-top:1.2rem}
+.p-msg-wrap .quote-mark{font-family:var(--font-display);font-size:6rem;color:rgba(26,111,255,0.12);line-height:0.7;margin-bottom:0.5rem}
+.p-msg-wrap blockquote{font-family:var(--font-serif);font-size:1.5rem;font-style:italic;color:var(--blue);line-height:1.5;margin-bottom:1.5rem;padding-left:1.5rem;border-left:3px solid var(--electric)}
+.p-msg-wrap p{font-size:1rem;color:var(--gray);line-height:1.9;font-weight:300;margin-bottom:1rem}
+
+/* ── ACADEMICS ── */
+.academics-bg{background:var(--ink)}
+.academics-bg .sec-title{color:var(--white)}
+.academics-bg .sec-sub{color:rgba(255,255,255,0.5)}
+.acad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.acad-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);padding:2rem;position:relative;overflow:hidden;transition:all 0.3s;cursor:default}
+.acad-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--electric),var(--cyan));transform:scaleX(0);transition:transform 0.3s;transform-origin:left}
+.acad-card:hover::before{transform:scaleX(1)}
+.acad-card:hover{background:rgba(26,111,255,0.06);border-color:rgba(26,111,255,0.3);transform:translateY(-4px)}
+.acad-num{font-family:var(--font-display);font-size:3.5rem;color:rgba(26,111,255,0.15);line-height:1;position:absolute;top:1rem;right:1.5rem;letter-spacing:0.05em}
+.acad-card h3{font-family:var(--font-display);font-size:1.3rem;color:var(--white);letter-spacing:0.06em;margin-bottom:0.5rem;position:relative;z-index:1}
+.acad-range{font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--sky);font-weight:500;margin-bottom:0.8rem;display:block}
+.acad-card p{font-size:0.85rem;color:rgba(255,255,255,0.5);line-height:1.7;font-weight:300;position:relative;z-index:1}
+.acad-arr{display:inline-block;margin-top:1rem;font-size:0.8rem;color:var(--electric);letter-spacing:0.1em;font-weight:500;text-decoration:none;transition:transform 0.2s}
+.acad-arr:hover{transform:translateX(4px)}
+
+/* ── NEWS ── */
+.news-grid{display:grid;grid-template-columns:1.4fr 0.8fr 0.8fr;gap:1.5rem;margin-top:3rem}
+.news-big .news-thumb{height:260px}
+.news-sm .news-thumb{height:140px}
+.news-thumb{background:var(--navy);border:1px solid rgba(26,111,255,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;overflow:hidden;position:relative}
+.news-thumb-inner{font-family:var(--font-display);font-size:1rem;letter-spacing:0.12em;color:var(--sky);text-align:center;padding:1rem}
+.news-thumb::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--electric),var(--cyan))}
+.news-date{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--electric);font-weight:700;margin-bottom:0.5rem}
+.news-card h3{font-family:var(--font-display);font-size:1.15rem;color:var(--navy);letter-spacing:0.03em;line-height:1.2;margin-bottom:0.6rem}
+.news-big h3{font-size:1.5rem}
+.news-card p{font-size:0.84rem;color:var(--gray);line-height:1.7;font-weight:300}
+.news-tag{display:inline-block;font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;font-weight:700;margin-top:0.5rem}
+.news-tag.academic{background:#e8f0fe;color:#1a4fff}
+.news-tag.sports{background:#e8f7ff;color:#006ea1}
+.news-tag.culture{background:#eafce8;color:#1a7a15}
+.news-tag.achievement{background:#fff8e1;color:#a07700}
+
+/* ── ADMISSIONS ── */
+.adm-bg{background:linear-gradient(135deg,var(--navy) 0%,#0a1a3a 60%,#071526 100%)}
+.adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.adm-steps{display:flex;flex-direction:column;gap:0}
+.adm-step{display:flex;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.adm-step:last-child{border-bottom:none}
+.step-hex{min-width:42px;height:42px;background:var(--electric);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1rem;color:var(--white)}
+.adm-step h4{font-family:var(--font-display);font-size:1rem;letter-spacing:0.07em;color:var(--white);margin-bottom:0.3rem}
+.adm-step p{font-size:0.84rem;color:rgba(255,255,255,0.5);font-weight:300;line-height:1.6}
+.adm-notice{margin-top:2rem;padding:1.2rem 1.5rem;background:rgba(178,245,60,0.08);border-left:3px solid var(--lime)}
+.adm-notice p{font-size:0.85rem;color:rgba(255,255,255,0.65);font-weight:300;line-height:1.6}
+.adm-notice strong{color:var(--lime)}
+.form-box{background:rgba(255,255,255,0.04);border:1px solid rgba(26,111,255,0.25);padding:2.5rem}
+.form-box h3{font-family:var(--font-display);font-size:1.6rem;color:var(--white);letter-spacing:0.08em;margin-bottom:1.8rem}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:1rem}
+.fg label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.45);font-weight:400}
+.fg input,.fg select{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);color:var(--white);padding:0.72rem 1rem;font-family:var(--font-body);font-size:0.9rem;outline:none;transition:border-color 0.2s;width:100%}
+.fg input:focus,.fg select:focus{border-color:var(--electric)}
+.fg select option{background:#0b1120}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-btn{width:100%;background:var(--electric);color:var(--white);border:none;padding:0.95rem;font-family:var(--font-display);font-size:1.1rem;letter-spacing:0.15em;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background 0.2s;margin-top:0.5rem}
+.f-btn:hover{background:var(--sky)}
+.f-ok{display:none;margin-top:1rem;padding:0.8rem;background:rgba(178,245,60,0.12);border:1px solid rgba(178,245,60,0.3);color:var(--lime);font-size:0.84rem;text-align:center;letter-spacing:0.05em}
+
+/* ── FACULTY ── */
+.fac-bg{background:var(--offwhite)}
+.fac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.fac-card{background:var(--white);border-bottom:3px solid transparent;padding:1.8rem 1.2rem;text-align:center;transition:all 0.3s}
+.fac-card:hover{border-bottom-color:var(--electric);transform:translateY(-4px);box-shadow:0 12px 35px rgba(26,111,255,0.1)}
+.fac-av{width:76px;height:76px;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.4rem;color:var(--white);margin:0 auto 1rem;letter-spacing:0.05em}
+.fac-card h4{font-family:var(--font-display);font-size:1rem;color:var(--navy);letter-spacing:0.05em;margin-bottom:0.2rem}
+.fac-role{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--electric);font-weight:700}
+.fac-qual{font-size:0.78rem;color:var(--gray);font-weight:300;margin-top:0.4rem;line-height:1.5}
+
+/* ── CALENDAR ── */
+.cal-bg{background:var(--white)}
+.cal-layout{display:grid;grid-template-columns:220px 1fr;gap:2.5rem;margin-top:3rem;align-items:start}
+.cal-tabs{display:flex;flex-direction:column;gap:0.4rem}
+.cal-tab{padding:0.75rem 1.2rem;background:none;border:1px solid var(--muted);text-align:left;cursor:pointer;font-family:var(--font-display);font-size:0.95rem;letter-spacing:0.06em;color:var(--navy);transition:all 0.2s}
+.cal-tab.active{background:var(--electric);color:var(--white);border-color:var(--electric)}
+.cal-tab:hover:not(.active){border-color:var(--electric);color:var(--electric)}
+.cal-legend-box{margin-top:1rem;padding:1rem;background:var(--offwhite);border:1px solid var(--muted)}
+.cal-legend-box p{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray);margin-bottom:0.6rem;font-weight:700}
+.cl-item{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem}
+.cl-pip{width:8px;height:8px}
+.cl-item span{font-size:0.78rem;color:var(--gray);font-weight:300}
+.cal-events-list{display:flex;flex-direction:column;gap:0.8rem}
+.cal-ev{display:flex;gap:1.2rem;padding:1.1rem 1.2rem;background:var(--offwhite);border-left:4px solid transparent;transition:all 0.2s}
+.cal-ev:hover{background:var(--white);box-shadow:0 4px 20px rgba(26,111,255,0.08)}
+.cal-ev.academic{border-left-color:var(--electric)}
+.cal-ev.sport{border-left-color:#0096c7}
+.cal-ev.culture{border-left-color:#2d9e2d}
+.cal-ev.exam{border-left-color:#e03020}
+.cal-ev.achievement{border-left-color:#d4a017}
+.ev-date-box{min-width:46px;text-align:center}
+.ev-d{font-family:var(--font-display);font-size:1.6rem;color:var(--navy);line-height:1;letter-spacing:0.03em}
+.ev-m{font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray)}
+.ev-info h4{font-family:var(--font-display);font-size:0.95rem;letter-spacing:0.04em;color:var(--navy);margin-bottom:0.2rem}
+.ev-info p{font-size:0.82rem;color:var(--gray);font-weight:300;line-height:1.5}
+.ev-badge{display:inline-block;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 8px;font-weight:700;margin-top:0.3rem}
+.ev-badge.academic{background:#e8f0fe;color:#1a4fff}
+.ev-badge.sport{background:#e0f4ff;color:#005f8a}
+.ev-badge.culture{background:#e8fce8;color:#1a6015}
+.ev-badge.exam{background:#fde8e8;color:#9a1010}
+.ev-badge.achievement{background:#fff8e0;color:#8a6000}
+
+/* ── CONTACT ── */
+.contact-bg{background:var(--ink)}
+.contact-bg .sec-title{color:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+.c-info h3{font-family:var(--font-display);font-size:1.5rem;color:var(--white);letter-spacing:0.08em;margin-bottom:1.8rem}
+.c-item{display:flex;gap:1rem;margin-bottom:1.4rem;align-items:flex-start}
+.c-ico{width:40px;height:40px;min-width:40px;background:rgba(26,111,255,0.15);border:1px solid rgba(26,111,255,0.3);display:flex;align-items:center;justify-content:center}
+.c-ico svg{width:16px;height:16px;fill:var(--sky)}
+.c-item strong{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--sky);font-weight:700;display:block;margin-bottom:0.2rem}
+.c-item p{font-size:0.92rem;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.6}
+.map-dark{height:200px;background:linear-gradient(135deg,rgba(26,111,255,0.08),rgba(0,194,224,0.05));border:1px solid rgba(26,111,255,0.2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;margin-top:1rem}
+.map-dark svg{width:26px;height:26px;fill:rgba(61,155,255,0.5)}
+.map-dark p{font-size:0.8rem;color:rgba(255,255,255,0.35);text-align:center;padding:0 1rem}
+.contact-form-dark{background:rgba(255,255,255,0.03);border:1px solid rgba(26,111,255,0.2);padding:2.5rem}
+.contact-form-dark h3{font-family:var(--font-display);font-size:1.5rem;color:var(--white);letter-spacing:0.08em;margin-bottom:1.8rem}
+.cfd-g{margin-bottom:1rem}
+.cfd-g label{display:block;font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.35rem;font-weight:400}
+.cfd-g input,.cfd-g textarea,.cfd-g select{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:var(--white);padding:0.72rem 1rem;font-family:var(--font-body);font-size:0.9rem;outline:none;transition:border-color 0.2s}
+.cfd-g input:focus,.cfd-g textarea:focus,.cfd-g select:focus{border-color:var(--electric)}
+.cfd-g textarea{resize:vertical;min-height:90px}
+.cfd-g select option{background:var(--ink)}
+.cfd-btn{width:100%;background:var(--electric);color:var(--white);border:none;padding:0.9rem;font-family:var(--font-display);font-size:1.1rem;letter-spacing:0.15em;cursor:pointer;transition:background 0.2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.cfd-btn:hover{background:var(--sky)}
+.cfd-ok{display:none;margin-top:0.75rem;padding:0.7rem;background:rgba(178,245,60,0.1);color:var(--lime);font-size:0.84rem;text-align:center;letter-spacing:0.05em}
+
+/* ── FOOTER ── */
+footer{background:#020407;color:rgba(255,255,255,0.45);padding:4rem 2.5rem 1.5rem}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.foot-brand h3{font-family:var(--font-display);font-size:1.3rem;color:var(--white);letter-spacing:0.12em;margin-bottom:0.5rem}
+.foot-brand .tag{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--electric);font-weight:500;margin-bottom:0.8rem}
+.foot-brand p{font-size:0.84rem;line-height:1.7;font-weight:300;max-width:220px}
+.foot-col h4{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--electric);font-weight:700;margin-bottom:1rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.foot-col ul li a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.84rem;font-weight:300;transition:color 0.2s}
+.foot-col ul li a:hover{color:var(--sky)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;flex-wrap:wrap;gap:0.5rem}
+.foot-bottom a{color:rgba(255,255,255,0.3);text-decoration:none}
+.foot-bottom a:hover{color:var(--sky)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:0.1s}.rd2{transition-delay:0.2s}.rd3{transition-delay:0.3s}
+
+/* ── SECTIONS ── */
+section{padding:6rem 2.5rem}
+.container{max-width:1200px;margin:0 auto}
+
+@media(max-width:960px){
+  .hero-content,.about-grid,.principal-wrap,.adm-grid,.contact-grid,.foot-grid{grid-template-columns:1fr}
+  .hero-content{gap:2.5rem;padding-top:90px}
+  .acad-grid,.news-grid,.fac-grid{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr}
+  .cal-layout{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  .ham{display:flex}
+}
+@media(max-width:600px){
+  .acad-grid,.fac-grid,.foot-grid,.f2,.quick-stats{grid-template-columns:1fr}
+  section{padding:4rem 1.25rem}
+  .hero-strip{gap:1.2rem;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav" class="top">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">
+      <div class="logo-mark"><span>DB</span></div>
+      <div class="logo-text">
+        <div class="school">Don Bosco HSS</div>
+        <div class="loc">Dimapur, Nagaland</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#principal">Principal</a></li>
+      <li><a href="#academics">Academics</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#faculty">Faculty</a></li>
+      <li><a href="#calendar">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#admissions">Apply Now</a>
+    <div class="ham" id="ham"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mob" id="mob">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#principal" onclick="closeMob()">Principal</a>
+  <a href="#academics" onclick="closeMob()">Academics</a>
+  <a href="#news" onclick="closeMob()">News</a>
+  <a href="#admissions" onclick="closeMob()">Admissions</a>
+  <a href="#faculty" onclick="closeMob()">Faculty</a>
+  <a href="#calendar" onclick="closeMob()">Events</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-geo">
+    <div class="geo-circle geo-c1"></div>
+    <div class="geo-circle geo-c2"></div>
+    <div class="geo-circle geo-c3"></div>
+    <div class="geo-line geo-line1"></div>
+    <div class="geo-line geo-line2"></div>
+    <div class="geo-diag"></div>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Est. 1985 — River Belt Colony, Dimapur</span>
+      </div>
+      <h1>
+        DON
+        <span class="accent">BOSCO</span>
+        <span class="thin">Higher Secondary School</span>
+      </h1>
+      <p class="hero-desc">A Salesian institution of learning and character, shaping the future leaders of Nagaland through academic excellence, discipline, and holistic development since 1985.</p>
+      <div class="hero-btns">
+        <a href="#admissions" class="btn-elec">Apply for 2025–26</a>
+        <a href="#about" class="btn-outline">Discover More</a>
+      </div>
+      <div class="hero-strip">
+        <div class="hstrip-item"><div class="num">40+</div><div class="lbl">Years Strong</div></div>
+        <div class="hstrip-item"><div class="num">2,800+</div><div class="lbl">Students</div></div>
+        <div class="hstrip-item"><div class="num">97%</div><div class="lbl">Board Pass Rate</div></div>
+        <div class="hstrip-item"><div class="num">120+</div><div class="lbl">Faculty</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="info-card">
+        <div class="info-card-head">School Info</div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <p>WP86+92G, River Belt Colony,<br>Dimapur, Nagaland – 797113</p>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+          <p>03862 244 631</p>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <p>Mon – Sat: 8:00 AM – 3:30 PM</p>
+        </div>
+      </div>
+      <div class="quick-stats">
+        <div class="qs"><span class="qs-num">NBSE</span><span class="qs-lbl">Affiliated</span></div>
+        <div class="qs"><span class="qs-num">1985</span><span class="qs-lbl">Founded</span></div>
+        <div class="qs"><span class="qs-num">HSS</span><span class="qs-lbl">Up to Class XII</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span>2025–26 Admissions Open</span><span class="sep">◆</span>
+    <span>NBSE Affiliated Higher Secondary School</span><span class="sep">◆</span>
+    <span>River Belt Colony, Dimapur, Nagaland</span><span class="sep">◆</span>
+    <span>Phone: 03862 244 631</span><span class="sep">◆</span>
+    <span>Excellence · Discipline · Service</span><span class="sep">◆</span>
+    <span>Science & Arts Streams Available</span><span class="sep">◆</span>
+    <span>2025–26 Admissions Open</span><span class="sep">◆</span>
+    <span>NBSE Affiliated Higher Secondary School</span><span class="sep">◆</span>
+    <span>River Belt Colony, Dimapur, Nagaland</span><span class="sep">◆</span>
+    <span>Phone: 03862 244 631</span><span class="sep">◆</span>
+    <span>Excellence · Discipline · Service</span><span class="sep">◆</span>
+    <span>Science & Arts Streams Available</span><span class="sep">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-bg">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-block">
+          <div class="big-db">DB</div>
+          <div class="about-float"></div>
+          <div class="about-year-badge">EST. 1985</div>
+          <div class="about-school-name">Don Bosco Higher Secondary School</div>
+          <div class="about-tagline">"Educating to Faith, Reason & Virtue"</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p class="sec-label">Our Legacy</p>
+        <h2 class="sec-title">BUILT ON SALESIAN TRADITION</h2>
+        <div class="sec-bar"></div>
+        <p class="sec-sub" style="margin-bottom:1rem">Founded in 1985 and rooted in the educational charism of St. John Bosco, Don Bosco Higher Secondary School has grown to become one of Nagaland's most respected educational institutions. Located in the River Belt Colony, Dimapur, our school serves the youth of Nagaland with a combination of rigorous academics and character formation.</p>
+        <p class="sec-sub">The Salesian spirit — joyful, energetic, and student-centred — permeates everything we do, from classroom instruction to sports fields, cultural stages, and community service programmes.</p>
+        <div class="features">
+          <div class="feat">
+            <div class="feat-icon">🎓</div>
+            <h4>ACADEMIC RIGOUR</h4>
+            <p>Consistently high HSLC and HSSLC results, with multiple state merit holders every year.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">⚡</div>
+            <h4>SALESIAN SPIRIT</h4>
+            <p>The preventive system of Don Bosco: reason, religion, and loving kindness in every interaction.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🏆</div>
+            <h4>HOLISTIC GROWTH</h4>
+            <p>Sports, NCC, arts, debate, and community outreach programmes for all students.</p>
+          </div>
+          <div class="feat">
+            <div class="feat-icon">🌏</div>
+            <h4>FUTURE READY</h4>
+            <p>Career counselling, digital literacy, and university pathway guidance from Class IX onwards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPAL -->
+<section id="principal">
+  <div class="container">
+    <div class="principal-wrap">
+      <div class="reveal">
+        <div class="p-card">
+          <div class="p-av">FR</div>
+          <div class="p-name">Fr. Augustine Kinimi</div>
+          <div class="p-title">Principal</div>
+          <div class="p-qual">M.Ed. (Educational Management)<br>B.Phil., B.Th., B.Ed.<br>Salesian of Don Bosco (SDB)<br>22 Years in Education</div>
+          <div class="p-sig">Fr. Augustine</div>
+        </div>
+      </div>
+      <div class="p-msg-wrap reveal">
+        <p class="sec-label">From the Rector's Desk</p>
+        <h2 class="sec-title">A WORD FROM OUR PRINCIPAL</h2>
+        <div class="sec-bar"></div>
+        <div class="quote-mark">"</div>
+        <blockquote>"The secret of education lies in respecting the pupil." — St. John Bosco</blockquote>
+        <p>Dear Students, Parents, and Friends of Don Bosco,</p>
+        <p>Welcome to Don Bosco Higher Secondary School, Dimapur — a place where every young person is seen, known, and empowered to reach their highest potential. Since our founding in 1985, the Salesian family has been committed to offering the youth of Nagaland an education that goes far beyond textbooks and examinations.</p>
+        <p>Our philosophy is simple: accompany each student on their journey of growth — intellectually, morally, socially, and spiritually. We believe that when young people are loved and trusted, they rise to extraordinary heights. Whether in the classroom, on the sports field, on the stage, or in service of their community, our students consistently demonstrate what it means to be educated young citizens of Nagaland and India.</p>
+        <p>We warmly invite you to be part of our school family. Come, learn, grow, and let us together build a future worthy of the finest traditions of Don Bosco education.</p>
+        <p style="font-size:1rem;color:var(--gray);margin-top:1rem;font-weight:300">Yours in the Spirit of Don Bosco,<br><strong style="color:var(--navy);font-weight:700">Fr. Augustine Kinimi, SDB</strong><br><span style="font-size:0.85rem">Principal, Don Bosco HSS, Dimapur</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="academics-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label" style="color:var(--sky)">Programmes of Study</p>
+      <h2 class="sec-title" style="color:var(--white)">ACADEMIC PROGRAMMES</h2>
+      <p class="sec-sub">Comprehensive curriculum from Class V through Class XII, affiliated with the Nagaland Board of School Education (NBSE), equipping students for board excellence and life beyond.</p>
+    </div>
+    <div class="acad-grid">
+      <div class="acad-card reveal rd1">
+        <div class="acad-num">01</div>
+        <h3>Upper Primary</h3>
+        <span class="acad-range">Classes V – VII</span>
+        <p>A strong grounding in English, Mathematics, Science, Social Studies, Hindi, and Nagamese. Foundation for critical thinking and disciplined study habits.</p>
+        <a href="#admissions" class="acad-arr">Enrol Now →</a>
+      </div>
+      <div class="acad-card reveal rd2">
+        <div class="acad-num">02</div>
+        <h3>Middle School</h3>
+        <span class="acad-range">Classes VIII – IX</span>
+        <p>Broadened subject range including Computer Science, Environmental Studies, and specialist electives, aligned with NBSE guidelines and board preparation.</p>
+        <a href="#admissions" class="acad-arr">Enrol Now →</a>
+      </div>
+      <div class="acad-card reveal rd3">
+        <div class="acad-num">03</div>
+        <h3>Secondary (HSLC)</h3>
+        <span class="acad-range">Class X</span>
+        <p>Intensive preparation for the High School Leaving Certificate examination. Structured revision, mock tests, and one-on-one teacher guidance for every student.</p>
+        <a href="#admissions" class="acad-arr">Enrol Now →</a>
+      </div>
+      <div class="acad-card reveal rd1">
+        <div class="acad-num">04</div>
+        <h3>Higher Secondary — Science</h3>
+        <span class="acad-range">Classes XI – XII</span>
+        <p>Physics, Chemistry, Biology and Mathematics streams with well-equipped labs, expert faculty, and focused HSSLC exam preparation for top university placements.</p>
+        <a href="#admissions" class="acad-arr">Enrol Now →</a>
+      </div>
+      <div class="acad-card reveal rd2">
+        <div class="acad-num">05</div>
+        <h3>Higher Secondary — Arts</h3>
+        <span class="acad-range">Classes XI – XII</span>
+        <p>Political Science, History, Economics, Geography, and Languages. Developing analytical minds, communicators, and future leaders for Nagaland and beyond.</p>
+        <a href="#admissions" class="acad-arr">Enrol Now →</a>
+      </div>
+      <div class="acad-card reveal rd3">
+        <div class="acad-num">06</div>
+        <h3>Co-Curricular & NCC</h3>
+        <span class="acad-range">All Classes</span>
+        <p>NCC, Scouts, football, basketball, athletics, debate, choir, drama, and annual cultural festivals — the full Salesian vision of education in action.</p>
+        <a href="#about" class="acad-arr">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="container">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+      <div>
+        <p class="sec-label">Latest</p>
+        <h2 class="sec-title">NEWS & UPDATES</h2>
+      </div>
+      <a href="#news" class="btn-elec" style="font-size:0.85rem;padding:0.6rem 1.5rem">All News →</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card news-big reveal">
+        <div class="news-thumb" style="height:260px">
+          <div class="news-thumb-inner">HSSLC BOARD<br>RESULTS 2024<br><span style="color:var(--lime);font-size:1.4rem">★ TOP STATE MERIT</span></div>
+        </div>
+        <p class="news-date">16 April 2025</p>
+        <h3>Don Bosco Students Shine in NBSE HSSLC 2024 — 4 Students in State Merit List</h3>
+        <p>Our Class XII students have delivered outstanding results in this year's Nagaland Board examinations. Four students feature in the state merit list, with the school recording an overall pass rate of 97.4%. Heartfelt congratulations to the Class of 2024 and their dedicated teachers.</p>
+        <span class="news-tag achievement">Achievement</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div class="news-card news-sm reveal">
+          <div class="news-thumb news-sm" style="height:140px">
+            <div class="news-thumb-inner" style="font-size:2.5rem">🏅</div>
+          </div>
+          <p class="news-date">5 March 2025</p>
+          <h3>DB Wins Dimapur District Football Championship</h3>
+          <p>Our senior boys football team claimed the district championship trophy, remaining undefeated across all six matches of the tournament.</p>
+          <span class="news-tag sports">Sports</span>
+        </div>
+        <div class="news-card news-sm reveal">
+          <div class="news-thumb news-sm" style="height:140px">
+            <div class="news-thumb-inner" style="font-size:2.5rem">🎨</div>
+          </div>
+          <p class="news-date">20 January 2025</p>
+          <h3>Annual "DB Fest 2025" — A Celebration of Culture & Talent</h3>
+          <p>Over 600 students performed at this year's flagship cultural festival, drawing thousands from across the Dimapur community for a landmark evening.</p>
+          <span class="news-tag culture">Culture</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="adm-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label" style="color:var(--sky)">Enrolments 2025–26</p>
+      <h2 class="sec-title" style="color:var(--white)">JOIN DON BOSCO</h2>
+      <p class="sec-sub">Applications are open for the 2025–26 academic session. We welcome students who are eager to learn, grow, and contribute to the vibrant Don Bosco family.</p>
+    </div>
+    <div class="adm-grid">
+      <div class="reveal">
+        <div class="adm-steps">
+          <div class="adm-step"><div class="step-hex">1</div><div><h4>ENQUIRY</h4><p>Submit the enquiry form online or visit the school office at River Belt Colony. Our team responds within 2 working days.</p></div></div>
+          <div class="adm-step"><div class="step-hex">2</div><div><h4>CAMPUS VISIT</h4><p>Visit our campus, meet the admissions coordinator, and take a guided tour of our facilities and classrooms.</p></div></div>
+          <div class="adm-step"><div class="step-hex">3</div><div><h4>APPLICATION</h4><p>Submit the completed application form along with academic records, Transfer Certificate, and other required documents.</p></div></div>
+          <div class="adm-step"><div class="step-hex">4</div><div><h4>ADMISSION CONFIRMED</h4><p>Following a brief interaction with student and parent, receive your admission letter and complete the registration process.</p></div></div>
+        </div>
+        <div class="adm-notice">
+          <p><strong>2025–26 Admissions Now Open.</strong> Limited seats available in Classes V–IX and XI (Science & Arts). Class XI admissions subject to HSLC results. Contact: <strong>03862 244 631</strong></p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="form-box">
+          <h3>ENQUIRE NOW</h3>
+          <div class="f2">
+            <div class="fg"><label>Parent / Guardian</label><input type="text" placeholder="Full name"></div>
+            <div class="fg"><label>Student Name</label><input type="text" placeholder="Student name"></div>
+          </div>
+          <div class="f2">
+            <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="+91 9xxxxxxxxx"></div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+          </div>
+          <div class="f2">
+            <div class="fg"><label>Class Applying For</label>
+              <select>
+                <option value="">Select class</option>
+                <option>Class V</option><option>Class VI</option><option>Class VII</option>
+                <option>Class VIII</option><option>Class IX</option><option>Class X</option>
+                <option>Class XI (Science)</option><option>Class XI (Arts)</option>
+                <option>Class XII (Science)</option><option>Class XII (Arts)</option>
+              </select>
+            </div>
+            <div class="fg"><label>Session</label>
+              <select><option>2025–26</option><option>2026–27</option></select>
+            </div>
+          </div>
+          <button class="f-btn" onclick="submitAdm()">SUBMIT ENQUIRY ▶</button>
+          <div class="f-ok" id="admOk">✔ Enquiry received. Our team will contact you within 2 working days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty" class="fac-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">Our Team</p>
+      <h2 class="sec-title">FACULTY & LEADERSHIP</h2>
+      <p class="sec-sub">Our dedicated Salesian brothers, sisters, and lay teachers bring passion, expertise, and the spirit of Don Bosco to every classroom.</p>
+    </div>
+    <div class="fac-grid">
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#0f2a5e,#1a6fff)">FA</div>
+        <h4>Fr. Augustine Kinimi</h4>
+        <div class="fac-role">Principal</div>
+        <div class="fac-qual">M.Ed., B.Phil., B.Th.<br>SDB — 22 Yrs in Education</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#0a3a2e,#0d8a5f)">BT</div>
+        <h4>Br. Thomas Yanthan</h4>
+        <div class="fac-role">Vice Principal</div>
+        <div class="fac-qual">M.A. (Education), B.Ed.<br>Head of Discipline & Welfare</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#3a1a5e,#7a2ddb)">MS</div>
+        <h4>Ms. Supongtemla Ao</h4>
+        <div class="fac-role">Head of Science</div>
+        <div class="fac-qual">M.Sc. Biology, B.Ed.<br>NBSE Resource Person</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#3a2a0a,#c47a10)">MK</div>
+        <h4>Mr. Kevisato Swü</h4>
+        <div class="fac-role">Head of Mathematics</div>
+        <div class="fac-qual">M.Sc. Mathematics, B.Ed.<br>20 Years Teaching Experience</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#1a2a0a,#3d8a1a)">MM</div>
+        <h4>Ms. Mhonlumi Jamir</h4>
+        <div class="fac-role">Head of Arts & Humanities</div>
+        <div class="fac-qual">M.A. Political Science, B.Ed.<br>UGC NET Qualified</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#2a0a1a,#b03060)">LN</div>
+        <h4>Mr. Limasunep Longkumer</h4>
+        <div class="fac-role">Head of Sports & NCC</div>
+        <div class="fac-qual">B.P.Ed., State Athlete<br>NCC Officer (Captain)</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#0a2a3a,#0a7ab0)">SC</div>
+        <h4>Ms. Sashimeren Changkiri</h4>
+        <div class="fac-role">Head of Computer Science</div>
+        <div class="fac-qual">MCA, B.Ed.<br>NIELIT Certified Trainer</div>
+      </div>
+      <div class="fac-card reveal">
+        <div class="fac-av" style="background:linear-gradient(135deg,#2a1a0a,#a05020)">ZK</div>
+        <h4>Ms. Zuchamo Kikon</h4>
+        <div class="fac-role">Counsellor & Student Welfare</div>
+        <div class="fac-qual">M.A. Psychology<br>Certified School Counsellor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar" class="cal-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label">School Year</p>
+      <h2 class="sec-title">EVENTS CALENDAR 2025</h2>
+      <p class="sec-sub">Key academic dates, sports events, cultural programmes, examinations, and faith celebrations throughout the school year.</p>
+    </div>
+    <div class="cal-layout reveal">
+      <div>
+        <div class="cal-tabs" id="calTabs"></div>
+        <div class="cal-legend-box">
+          <p>Categories</p>
+          <div class="cl-item"><div class="cl-pip" style="background:var(--electric)"></div><span>Academic</span></div>
+          <div class="cl-item"><div class="cl-pip" style="background:#0096c7"></div><span>Sports</span></div>
+          <div class="cl-item"><div class="cl-pip" style="background:#2d9e2d"></div><span>Culture</span></div>
+          <div class="cl-item"><div class="cl-pip" style="background:#e03020"></div><span>Examinations</span></div>
+          <div class="cl-item"><div class="cl-pip" style="background:#d4a017"></div><span>Achievement</span></div>
+        </div>
+      </div>
+      <div id="calEvtsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="container">
+    <div class="reveal">
+      <p class="sec-label" style="color:var(--sky)">Get in Touch</p>
+      <h2 class="sec-title">CONTACT US</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="c-info">
+          <h3>SCHOOL OFFICE</h3>
+          <div class="c-item">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><strong>Address</strong><p>WP86+92G, River Belt Colony,<br>Dimapur, Nagaland – 797113</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+            <div><strong>Phone</strong><p>03862 244 631</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><strong>Email</strong><p>principal@donboscohss.edu.in<br>admissions@donboscohss.edu.in</p></div>
+          </div>
+          <div class="c-item">
+            <div class="c-ico"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+            <div><strong>Office Hours</strong><p>Monday – Saturday: 8:00 AM – 3:30 PM<br>Closed Sundays & Public Holidays</p></div>
+          </div>
+        </div>
+        <div class="map-dark">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <p>River Belt Colony<br>Dimapur, Nagaland 797113</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-form-dark">
+          <h3>SEND A MESSAGE</h3>
+          <div class="cfd-g"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+          <div class="cfd-g"><label>Email / Phone</label><input type="text" placeholder="Contact details"></div>
+          <div class="cfd-g"><label>Subject</label>
+            <select><option>General Enquiry</option><option>Admissions</option><option>Academic Matters</option><option>Fee Information</option><option>Events</option><option>Other</option></select>
+          </div>
+          <div class="cfd-g"><label>Message</label><textarea placeholder="How can we help you?"></textarea></div>
+          <button class="cfd-btn" onclick="submitCF()">SEND MESSAGE ▶</button>
+          <div class="cfd-ok" id="cfOk">✔ Message received. We'll respond within 1–2 working days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h3>DON BOSCO HSS</h3>
+        <div class="tag">Dimapur · Nagaland · Est. 1985</div>
+        <p>A Salesian institution dedicated to educating the whole person — mind, heart, and spirit — for the service of God and Nagaland.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#principal">Principal's Message</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#faculty">Faculty</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Programmes</h4>
+        <ul>
+          <li><a href="#academics">Upper Primary</a></li>
+          <li><a href="#academics">Middle School</a></li>
+          <li><a href="#academics">HSLC (Class X)</a></li>
+          <li><a href="#academics">HSSLC Science</a></li>
+          <li><a href="#academics">HSSLC Arts</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact">River Belt Colony, Dimapur</a></li>
+          <li><a href="#contact">Nagaland – 797113</a></li>
+          <li><a href="#contact">03862 244 631</a></li>
+          <li><a href="#contact">principal@donboscohss.edu.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Don Bosco Higher Secondary School, Dimapur, Nagaland. All rights reserved.</span>
+      <span><a href="#contact">Privacy Policy</a> &nbsp;·&nbsp; <a href="#contact">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').className=window.scrollY>80?'scrolled':'top';
+});
+document.getElementById('ham').addEventListener('click',()=>{
+  document.getElementById('mob').classList.toggle('open');
+});
+function closeMob(){document.getElementById('mob').classList.remove('open')}
+
+// CALENDAR
+const calData={
+  "January":[
+    {day:6,type:"academic",title:"School Reopens – 2025 Session",desc:"New academic session begins. Opening Assembly 8:00 AM."},
+    {day:26,type:"academic",title:"Republic Day Celebrations",desc:"Flag hoisting, march-past, and cultural programme. All students attend."}
+  ],
+  "February":[
+    {day:8,type:"sport",title:"Inter-House Football Begins",desc:"Inter-house football tournament for classes VII–XII. All houses participate."},
+    {day:19,type:"academic",title:"Parent-Teacher Meeting",desc:"Annual PTM for all classes. Parents report to respective class teachers."},
+    {day:27,type:"exam",title:"Unit Test I — Classes IX–XII",desc:"First unit assessment for secondary and higher secondary students."}
+  ],
+  "March":[
+    {day:15,type:"culture",title:"DB Fest 2025 — Annual Cultural Festival",desc:"Three-day annual cultural extravaganza. Music, dance, drama, exhibitions."},
+    {day:28,type:"exam",title:"Half-Yearly Exams — Classes V–VIII",desc:"Half-yearly examinations begin. Timetable distributed one week prior."}
+  ],
+  "April":[
+    {day:18,type:"achievement",title:"HSSLC Results — NBSE 2024",desc:"Nagaland Board Class XII results announced. DB students celebrate top ranks."},
+    {day:22,type:"academic",title:"Term II Commences",desc:"All students return from Easter break. New timetable effective."}
+  ],
+  "May":[
+    {day:5,type:"sport",title:"Athletics & Track Meet",desc:"Annual athletics meet at district ground. Classes V–XII participate."},
+    {day:20,type:"exam",title:"Annual Exams — Classes IX & XI",desc:"Board-preparatory annual examinations. Two-week exam block begins."}
+  ],
+  "June":[
+    {day:6,type:"academic",title:"Annual Prize & Investiture Ceremony",desc:"Prize distribution and badge ceremony. Chief Guest: DC Dimapur."},
+    {day:14,type:"academic",title:"Summer Vacation Begins",desc:"School closes for summer break. Reopens third week of July."}
+  ]
+};
+const months=Object.keys(calData);
+let activeM=months[0];
+function renderCal(){
+  document.getElementById('calTabs').innerHTML=months.map(m=>`<button class="cal-tab${m===activeM?' active':''}" onclick="setM('${m}')">${m}</button>`).join('');
+  document.getElementById('calEvtsList').innerHTML=(calData[activeM]||[]).map(e=>`
+    <div class="cal-ev ${e.type}">
+      <div class="ev-date-box"><div class="ev-d">${e.day}</div><div class="ev-m">${activeM.slice(0,3)}</div></div>
+      <div class="ev-info"><h4>${e.title}</h4><p>${e.desc}</p><span class="ev-badge ${e.type}">${e.type.charAt(0).toUpperCase()+e.type.slice(1)}</span></div>
+    </div>`).join('');
+}
+function setM(m){activeM=m;renderCal()}
+renderCal();
+
+// FORMS
+function submitAdm(){
+  const el=document.getElementById('admOk');el.style.display='block';
+  setTimeout(()=>el.style.display='none',6000);
+}
+function submitCF(){
+  const el=document.getElementById('cfOk');el.style.display='block';
+  setTimeout(()=>el.style.display='none',6000);
+}
+
+// REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
